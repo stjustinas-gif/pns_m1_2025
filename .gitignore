@@ -1,2 +1,7 @@
 venv/
 
+sweep_wet.wav
+
+.DS_Store
+
+ir.wav

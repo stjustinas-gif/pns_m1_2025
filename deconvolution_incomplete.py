@@ -6,6 +6,12 @@ from scipy.signal import fftconvolve
 sweep_rate, sweep     = wavfile.read("sweep.wav")
 wet_rate,   sweep_wet = wavfile.read("sweep_wet.wav")
 
+# Convert stereo to mono if necessary
+if len(sweep.shape) > 1:
+	sweep = sweep.mean(axis=1).astype(sweep.dtype)
+if len(sweep_wet.shape) > 1:
+	sweep_wet = sweep_wet.mean(axis=1).astype(sweep_wet.dtype)
+
 # Ensure the sampling rates are the same
 if sweep_rate != wet_rate:
     raise ValueError("Sampling rates don't match")
